@@ -533,7 +533,7 @@ export const projects: Project[] = [
     title: "Academic Decoder",
     tagline:
       "Paste or upload your notes and get a summary, key terms and fill-in-the-blank questions built from your own sentences.",
-    context: "Independent project",
+    context: "Started in a Lakehead AI course, later rebuilt independently",
     categories: ["artificial-intelligence", "software-engineering"],
     domain: "Natural language processing, application development",
     status: null,
