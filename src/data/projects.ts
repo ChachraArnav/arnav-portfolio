@@ -206,7 +206,7 @@ export const projects: Project[] = [
     title: "MarketLens",
     tagline:
       "Can a model warn you about a sharp five-day ETF drop? Tested honestly on a year it never saw, and checked against the exchange's own data.",
-    context: "Data science project, solo",
+    context: "Lakehead data science course project, solo",
     categories: ["data-analytics", "artificial-intelligence"],
     domain: "Data science, machine learning, financial analytics",
     status: null,
