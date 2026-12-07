@@ -161,7 +161,7 @@ function FilmStage({ name, rays, onFail }: { name: string; rays: FilmRay[]; onFa
       <h1 id="film-title" className="sr-only">
         {name}, software, data and AI engineering
       </h1>
-      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#0b0d12] text-[#f4f1ec]">
+      <div className="sticky top-0 h-[100svh] overflow-hidden bg-[#08090a] text-[#f1f1f2]">
         <div ref={host} className="absolute inset-0" aria-hidden="true" />
         <div
           ref={labels}
@@ -210,7 +210,7 @@ function FilmStage({ name, rays, onFail }: { name: string; rays: FilmRay[]; onFa
 
         <a
           href="#about"
-          className="absolute top-20 right-4 z-10 inline-flex min-h-11 items-center rounded-full border border-white/15 bg-black/30 px-4 text-sm text-[#d6d8de] backdrop-blur-md hover:text-white focus-visible:outline-2 focus-visible:outline-[#ff8a4c] md:right-5"
+          className="absolute top-20 right-4 z-10 inline-flex min-h-11 items-center rounded-full border border-white/15 bg-black/30 px-4 text-sm text-[#d6d8de] backdrop-blur-md hover:text-white focus-visible:outline-2 focus-visible:outline-[#7fe7ff] md:right-5"
         >
           Skip intro
         </a>
@@ -220,7 +220,8 @@ function FilmStage({ name, rays, onFail }: { name: string; rays: FilmRay[]; onFa
         >
           <span
             ref={rail}
-            className="block h-full w-full origin-top scale-y-0 rounded bg-[#f4f1ec]"
+            className="block h-full w-full origin-top scale-y-0 rounded"
+            style={{ background: "var(--holo)" }}
           />
         </span>
         {chapter === 0 ? (

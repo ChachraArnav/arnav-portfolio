@@ -21,7 +21,7 @@ export function renderOgImage({
         flexDirection: "column",
         justifyContent: "space-between",
         padding: "72px 80px",
-        background: "#0b0d12",
+        background: "#08090a",
         color: "#eee8df",
         backgroundImage:
           "linear-gradient(to right, rgba(238,232,223,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(238,232,223,0.04) 1px, transparent 1px)",
@@ -40,7 +40,7 @@ export function renderOgImage({
             borderRadius: 8,
             alignItems: "center",
             justifyContent: "center",
-            color: "#ff8a4c",
+            color: "#c9d4ff",
             fontSize: 18,
           }}
         >
@@ -56,7 +56,14 @@ export function renderOgImage({
           {subtitle}
         </div>
       </div>
-      <div style={{ display: "flex", height: 4, width: 120, background: "#ff8a4c" }} />
+      <div
+        style={{
+          display: "flex",
+          height: 4,
+          width: 120,
+          background: "linear-gradient(90deg, #ff9bd2, #ffe08a, #7fe7ff, #b9a4ff)",
+        }}
+      />
     </div>,
     ogSize,
   );

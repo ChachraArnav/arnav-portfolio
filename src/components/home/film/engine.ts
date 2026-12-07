@@ -9,22 +9,24 @@
  * `setProgress` / `frame`. Colours are the site's palette (see globals.css).
  */
 import type * as THREE_NS from "three";
+import { HOLO, INK, PAPER, SILVER, sheenColor } from "@/lib/palette";
 
 type Three = typeof THREE_NS;
 type RoundedBox =
   typeof import("three/examples/jsm/geometries/RoundedBoxGeometry.js").RoundedBoxGeometry;
 
 export const FILM_COLORS = {
-  ink: "#0b0d12",
-  orange: "#ff8a4c",
-  peach: "#ffd2b8",
-  blue: "#5b8cff",
-  sky: "#8faeff",
-  paper: "#f4f1ec",
+  ink: INK,
+  paper: PAPER,
+  silver: SILVER,
+  pink: HOLO[0],
+  gold: HOLO[2],
+  cyan: HOLO[4],
+  violet: HOLO[5],
 };
 
-/** Ray colours, warm to cool, one per project link. */
-export const RAY_COLORS = ["#ff8a4c", "#ffa877", "#ffd2b8", "#c9d6ff", "#8faeff", "#5b8cff"];
+/** Ray colours: the chrome's sheen in spectrum order, one per project link. */
+export const RAY_COLORS = HOLO;
 
 /** Where each chapter starts and ends, as scroll progress (0..1). */
 export const CHAPTERS = {
@@ -132,13 +134,15 @@ export function createFilm(o: FilmOptions): Film {
       point.set([r2 * s * Math.cos(a), r2 * u, r2 * s * Math.sin(a)], i * 3);
     }
     const shapes = [text, text, sphere, point];
-    const cols = [FILM_COLORS.paper, FILM_COLORS.paper, FILM_COLORS.peach, FILM_COLORS.orange].map(
-      (x) => new THREE.Color(x),
-    );
+    // Mostly silver with a share of the sheen; the final spark burns white.
+    const sheen = new Float32Array(N * 3);
+    const c3 = new THREE.Color();
+    for (let i = 0; i < N; i++) sheen.set(c3.set(sheenColor(R())).toArray(), i * 3);
     const geo = keep(new THREE.BufferGeometry());
     const pos = new Float32Array(N * 3);
     pos.set(text);
     geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(sheen, 3));
     const jitter = Float32Array.from({ length: N }, () => R() * 6.28);
     const sp = document.createElement("canvas");
     sp.width = sp.height = 64;
@@ -156,7 +160,7 @@ export function createFilm(o: FilmOptions): Film {
         transparent: true,
         depthWrite: false,
         blending: THREE.AdditiveBlending,
-        color: cols[0],
+        vertexColors: true,
       }),
     );
     const points = new THREE.Points(geo, mat);
@@ -179,7 +183,8 @@ export function createFilm(o: FilmOptions): Film {
           pos[q + 2] = lerp(A[q + 2], B[q + 2], k);
         }
         geo.attributes.position.needsUpdate = true;
-        mat.color.copy(cols[i]).lerp(cols[i + 1], k);
+        const heat = i === shapes.length - 2 ? k * 0.6 : 0;
+        mat.color.setRGB(1 + heat, 1 + heat, 1 + heat);
         mat.opacity = 1 - fade;
         points.rotation.y = Math.sin(t * 0.3) * 0.15 * p;
       },
@@ -192,9 +197,10 @@ export function createFilm(o: FilmOptions): Film {
     scene.background = new THREE.Color(FILM_COLORS.ink);
     scene.environment = env([
       ["#ffffff", 0, 9, 0, 14, 0.2, 14],
-      [FILM_COLORS.orange, -9, 0, 0, 0.2, 6, 10],
-      [FILM_COLORS.blue, 9, 1, 0, 0.2, 6, 10],
-      ["#3a3f4c", 0, 0, -9, 12, 6, 0.2],
+      [FILM_COLORS.pink, -9, 0, 0, 0.2, 6, 10],
+      [FILM_COLORS.cyan, 9, 1, 0, 0.2, 6, 10],
+      [FILM_COLORS.violet, -9, -3, 0, 0.2, 3, 10],
+      [FILM_COLORS.gold, 0, 0, -9, 8, 3, 0.2],
     ]);
     const uni = { uTime: { value: 0 }, uAmp: { value: 0.1 }, uFreq: { value: 1.2 } };
     const mat = keep(
@@ -258,20 +264,20 @@ export function createFilm(o: FilmOptions): Film {
     scene.background = new THREE.Color(FILM_COLORS.ink);
     scene.environment = env([
       ["#ffffff", 0, 8, 0, 10, 0.2, 4],
-      [FILM_COLORS.orange, -8, 2, 2, 0.2, 4, 6],
-      [FILM_COLORS.blue, 8, 1, -2, 0.2, 4, 6],
+      [FILM_COLORS.pink, -8, 2, 2, 0.2, 4, 6],
+      [FILM_COLORS.cyan, 8, 1, -2, 0.2, 4, 6],
     ]);
     function face(kind: string) {
       const cv = document.createElement("canvas");
       cv.width = 512;
       cv.height = 352;
       const g = cv.getContext("2d")!;
-      g.fillStyle = kind === "base" ? "#161a22" : "#10131a";
+      g.fillStyle = kind === "base" ? "#16171a" : "#101113";
       g.fillRect(0, 0, 512, 352);
       g.font = "700 28px system-ui, Arial";
       g.fillStyle = FILM_COLORS.paper;
       if (kind === "speech") {
-        g.strokeStyle = FILM_COLORS.orange;
+        g.strokeStyle = FILM_COLORS.pink;
         g.lineWidth = 6;
         g.beginPath();
         for (let x = 0; x < 512; x += 6)
@@ -279,7 +285,7 @@ export function createFilm(o: FilmOptions): Film {
         g.stroke();
         g.fillText("Whisper speech-to-text", 36, 320);
       } else if (kind === "llm") {
-        g.fillStyle = FILM_COLORS.sky;
+        g.fillStyle = FILM_COLORS.violet;
         for (let i = 0; i < 9; i++)
           for (let j = 0; j < 5; j++) {
             g.globalAlpha = 0.25 + ((i * 7 + j * 3) % 10) / 13;
@@ -291,7 +297,7 @@ export function createFilm(o: FilmOptions): Film {
         g.fillStyle = FILM_COLORS.paper;
         g.fillText("Local language model, WebGPU", 36, 320);
       } else if (kind === "face") {
-        g.strokeStyle = FILM_COLORS.sky;
+        g.strokeStyle = FILM_COLORS.violet;
         g.lineWidth = 3;
         for (let i = 0; i < 60; i++) {
           const a = (i / 60) * 6.28;
@@ -307,7 +313,7 @@ export function createFilm(o: FilmOptions): Film {
         g.fillRect(0, 0, 512, 352);
         g.fillStyle = "#14161c";
         g.fillText("Tell me about a time…", 36, 70);
-        g.strokeStyle = FILM_COLORS.orange;
+        g.strokeStyle = FILM_COLORS.pink;
         g.lineWidth = 8;
         g.beginPath();
         g.ellipse(420, 220, 56, 76, 0, 0, 7);
@@ -319,7 +325,7 @@ export function createFilm(o: FilmOptions): Film {
     }
     const geo = keep(new o.RoundedBoxGeometry(3.2, 0.16, 2.2, 4, 0.08));
     const edge = keep(
-      new THREE.MeshStandardMaterial({ color: "#2a2e38", metalness: 0.8, roughness: 0.25 }),
+      new THREE.MeshStandardMaterial({ color: "#2b2c30", metalness: 0.8, roughness: 0.25 }),
     );
     const defs: [string, string | null][] = [
       ["Glass", null],
@@ -429,7 +435,7 @@ export function createFilm(o: FilmOptions): Film {
     });
     g.globalCompositeOperation = "source-over";
     g.shadowBlur = 40 * d;
-    g.shadowColor = "rgba(255,138,76,.45)";
+    g.shadowColor = "rgba(201,212,255,.5)";
     const lg = g.createRadialGradient(cx - R * 0.35, cy - R * 0.4, R * 0.1, cx, cy, R);
     lg.addColorStop(0, "rgba(255,255,255,.55)");
     lg.addColorStop(0.5, "rgba(190,215,255,.16)");

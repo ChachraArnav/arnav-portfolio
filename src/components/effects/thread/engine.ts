@@ -5,6 +5,7 @@
  * ease toward the current target, so one shape always flows into the next.
  */
 import type * as THREE_NS from "three";
+import { sheenColor } from "@/lib/palette";
 
 type Three = typeof THREE_NS;
 
@@ -20,17 +21,18 @@ export type ThreadShape =
   | "donut"
   | "contact";
 
+/** A faint tint per shape over the per-particle sheen (white leaves it untouched). */
 const COLORS: Record<ThreadShape, string> = {
-  hidden: "#f4f1ec",
-  spark: "#ff8a4c",
-  about: "#ffd2b8",
-  experience: "#ff8a4c",
-  mirror: "#ffa877",
-  terrain: "#8faeff",
-  book: "#ffd2b8",
-  cubes: "#8faeff",
-  donut: "#c9d6ff",
-  contact: "#f4f1ec",
+  hidden: "#ffffff",
+  spark: "#ffffff",
+  about: "#ffffff",
+  experience: "#fff2f8",
+  mirror: "#ffffff",
+  terrain: "#f2fdff",
+  book: "#fffbea",
+  cubes: "#f4f2ff",
+  donut: "#f2fdff",
+  contact: "#ffffff",
 };
 
 export interface Thread {
@@ -209,6 +211,10 @@ export function createThread(THREE: Three, host: HTMLElement, small: boolean): T
   const geo = new THREE.BufferGeometry();
   const pos = new Float32Array(shapes.spark);
   geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  const sheen = new Float32Array(N * 3);
+  const c3 = new THREE.Color();
+  for (let i = 0; i < N; i++) sheen.set(c3.set(sheenColor(R())).toArray(), i * 3);
+  geo.setAttribute("color", new THREE.BufferAttribute(sheen, 3));
   const jitter = Float32Array.from({ length: N }, () => R() * 6.28);
   const speed = Float32Array.from({ length: N }, () => 0.025 + R() * 0.05);
   const sp = document.createElement("canvas");
@@ -228,6 +234,7 @@ export function createThread(THREE: Three, host: HTMLElement, small: boolean): T
     opacity: 0,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
+    vertexColors: true,
     color: COLORS.spark,
   });
   const points = new THREE.Points(geo, mat);

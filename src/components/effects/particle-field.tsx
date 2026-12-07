@@ -28,7 +28,7 @@ export function ParticleField() {
     const styles = getComputedStyle(document.documentElement);
     const color = (name: string, fallback: string) =>
       styles.getPropertyValue(name).trim() || fallback;
-    let accent = color("--accent", "#ff8a4c");
+    let accent = color("--accent", "#c9d4ff");
     let ink = color("--muted", "#a39b8f");
 
     let width = 0;

@@ -1,7 +1,8 @@
 import type { CSSProperties } from "react";
+import { HOLO } from "@/lib/palette";
 
-/** Warm to cool, the same colours as the film's rays. */
-const RAYS = ["#ff8a4c", "#ffa877", "#ffd2b8", "#c9d6ff", "#8faeff", "#5b8cff"];
+/** The film's ray colours: the chrome's sheen, in spectrum order. */
+const RAYS = HOLO;
 
 /**
  * The small "Chapter N · Name" line above a section title. The site reads as

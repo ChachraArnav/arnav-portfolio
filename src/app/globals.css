@@ -8,8 +8,8 @@
  * (bg-surface, text-muted, border-line...), never raw hex values.
  *
  * Contrast (WCAG 2.2, measured):
- *   dark:  text 17.3:1, muted 8.7:1, subtle 6.0:1, accent 8.3:1 on --bg
- *   light: text 16.6:1, muted 6.4:1, subtle 5.3:1, accent 5.0:1 on --bg
+ *   dark:  text 18.0:1, muted 8.4:1, subtle 6.0:1, accent 13.4:1 on --bg
+ *   light: text 16.6:1, muted 6.4:1, subtle 5.3:1, accent 6.9:1 on --bg
  */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -17,22 +17,23 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0b0d12;
-  --surface: rgb(18 21 28 / 0.66);
-  --surface-raised: rgb(27 31 41 / 0.78);
-  --line: #232836;
-  --line-strong: #353c4e;
-  --text: #f4f1ec;
-  --muted: #a9adb8;
-  --subtle: #8a8f9c;
-  --accent: #ff8a4c;
-  --accent-strong: #ffa877;
-  --accent-soft: rgb(255 138 76 / 0.12);
-  --signal: #8faeff;
-  --signal-soft: rgb(143 174 255 / 0.14);
+  --bg: #08090a;
+  --surface: rgb(22 23 26 / 0.66);
+  --surface-raised: rgb(30 31 35 / 0.78);
+  --line: #24262a;
+  --line-strong: #383a40;
+  --text: #f1f1f2;
+  --muted: #a6a8af;
+  --subtle: #8b8e96;
+  --accent: #c9d4ff;
+  --accent-strong: #ffffff;
+  --accent-soft: rgb(201 212 255 / 0.1);
+  --signal: #7fe7ff;
+  --signal-soft: rgb(127 231 255 / 0.12);
+  --holo: linear-gradient(100deg, #ff9bd2, #ffe08a 30%, #9ff0d4 55%, #7fe7ff 75%, #b9a4ff);
   --positive: #94bf8f;
-  --overlay: rgb(5 6 9 / 0.72);
-  --grid: rgb(244 241 236 / 0.035);
+  --overlay: rgb(4 4 5 / 0.72);
+  --grid: rgb(241 241 242 / 0.035);
 }
 
 [data-theme="light"] {
@@ -45,11 +46,12 @@
   --text: #14161c;
   --muted: #555963;
   --subtle: #62666f;
-  --accent: #b14a14;
-  --accent-strong: #8f3a0c;
-  --accent-soft: rgb(177 74 20 / 0.1);
-  --signal: #2f56c9;
-  --signal-soft: rgb(47 86 201 / 0.1);
+  --accent: #4b4fb8;
+  --accent-strong: #33369a;
+  --accent-soft: rgb(75 79 184 / 0.1);
+  --signal: #0f7a92;
+  --signal-soft: rgb(15 122 146 / 0.1);
+  --holo: linear-gradient(100deg, #b8327a, #a8721c 30%, #1f8a6c 55%, #0f7a92 75%, #5a48c8);
   --positive: #3d6b39;
   --overlay: rgb(20 22 28 / 0.4);
   --grid: rgb(20 22 28 / 0.045);
@@ -633,7 +635,7 @@ html.lenis {
   animation: aurora-a 18s ease-in-out infinite alternate;
 }
 :root[data-motion="full"] .aurora::after {
-  background: radial-gradient(circle, rgb(143 174 255 / 0.1) 0%, transparent 65%);
+  background: radial-gradient(circle, rgb(127 231 255 / 0.08) 0%, transparent 65%);
   top: 20%;
   left: -5%;
   animation: aurora-b 22s ease-in-out infinite alternate;
@@ -1028,7 +1030,14 @@ html.lenis {
 
 /* ---------- Opening film (components/home/film) ---------- */
 .film-flash {
-  background: radial-gradient(circle at 50% 45%, #fff3ea, #ff8a4c 60%, #0b0d12);
+  background: radial-gradient(
+    circle at 50% 45%,
+    #ffffff,
+    #c9d4ff 30%,
+    #ff9bd2 48%,
+    #7fe7ff 62%,
+    #08090a 80%
+  );
 }
 .film-layer {
   position: absolute;
@@ -1072,4 +1081,12 @@ html.lenis {
   box-shadow:
     0 0 14px var(--ray),
     0 0 2px var(--ray);
+}
+
+/* Iridescent sheen on accent text: the highlight words, not icons. */
+.text-accent:not(svg):not(:has(svg)) {
+  background: var(--holo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
