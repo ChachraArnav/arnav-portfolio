@@ -273,13 +273,19 @@ export function createThread(THREE: Three, host: HTMLElement, small: boolean): T
       }
       geo.attributes.position.needsUpdate = true;
       mat.color.lerp(target, 0.05);
-      const visible = shape === "hidden" ? 0 : shape === "contact" ? 0.45 : wide ? 0.75 : 0.35;
+      // Quieter where text sits on top of it: wide shapes and the contact finale.
+      const strength: Partial<Record<ThreadShape, number>> = {
+        experience: 0.3,
+        contact: 0.3,
+        about: 0.5,
+      };
+      const visible = shape === "hidden" ? 0 : wide ? (strength[shape] ?? 0.65) : 0.3;
       mat.opacity += (visible - mat.opacity) * 0.06;
       // On wide screens the shape sits to the right of the text; on phones it is a faint backdrop.
       // Contact spells HELLO low and wide, under the text rather than through it.
       const contact = shape === "contact";
       points.position.x += ((wide && !contact ? 2.6 : 0) - points.position.x) * 0.05;
-      points.position.y += ((contact ? -2.3 : 0) - points.position.y) * 0.05;
+      points.position.y += ((contact ? -3.3 : 0) - points.position.y) * 0.05;
       const sc = wide ? (contact ? 1.15 : 0.85) : 0.6;
       points.scale.setScalar(points.scale.x + (sc - points.scale.x) * 0.05);
       points.rotation.y = Math.sin(t * 0.15) * 0.4;

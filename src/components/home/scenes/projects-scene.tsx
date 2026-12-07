@@ -2,120 +2,111 @@ import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Scene } from "@/components/effects/scene";
-import { Frame, win } from "@/components/effects/scene-fx";
-import { projectShape } from "@/components/effects/thread/shapes";
+import { Frame, Line, rise } from "@/components/effects/scene-fx";
 import type { ThreadShape } from "@/components/effects/thread/engine";
+import { projectShape } from "@/components/effects/thread/shapes";
 import { ProjectPreview } from "@/components/projects/project-preview";
 import { ChapterMark } from "@/components/ui/chapter-mark";
 import { projects } from "@/data/projects";
-import { HOLO } from "@/lib/palette";
 import type { Project } from "@/types/content";
 
-const INTRO = 0.1;
-const SLOT = (1 - INTRO) / projects.length;
-
-/** The still for a project's frame: its recording's poster, a screenshot, or its drawn preview. */
+/** A project's still: its recording's poster, a screenshot, or its drawn preview. */
 function Still({ project }: { project: Project }) {
   const src = project.video?.poster ?? project.screenshots.find((s) => s.src)?.src ?? null;
-  if (!src) return <ProjectPreview kind={project.preview} />;
+  if (!src) {
+    return (
+      <div className="absolute inset-0 p-8">
+        <ProjectPreview kind={project.preview} />
+      </div>
+    );
+  }
   return (
     <Image
       src={src}
       alt=""
       fill
-      sizes="(min-width: 1024px) 58vw, 100vw"
+      sizes="(min-width: 1024px) 60vw, 100vw"
       className="object-cover object-top"
     />
   );
 }
 
-/** Which thread shape each twentieth of the scene shows: the project on screen. */
-const STEPS: ThreadShape[] = Array.from({ length: 40 }, (_, k) => {
-  const p = (k + 0.5) / 40;
-  const i = Math.min(projects.length - 1, Math.max(0, Math.floor((p - INTRO) / SLOT)));
-  return projectShape(projects[i].slug);
-});
+/** Step 0 is the title; each project after it gets one step. */
+const STEPS: ThreadShape[] = [
+  projectShape(projects[0].slug),
+  ...projects.map((p) => projectShape(p.slug)),
+];
+const total = String(projects.length).padStart(2, "0");
 
-/** Chapter 3 as a film: every project takes the whole screen in turn. */
+/** Chapter 3: one project per screen. */
 export function ProjectsScene() {
   return (
     <Scene
       id="projects"
       labelledBy="projects-title"
-      screens={1 + projects.length * 1.4}
+      screens={1.2 + projects.length * 1.1}
+      steps={STEPS.length}
       threadSteps={STEPS}
     >
-      <Frame a={-0.05} b={INTRO + 0.02} className="container-page flex flex-col justify-center">
-        <ChapterMark n={3} label="Projects" />
-        <h2
-          id="projects-title"
-          className="mt-6 text-[clamp(3rem,1.5rem+7vw,8.5rem)] leading-[0.9] font-semibold tracking-[-0.05em] text-balance"
-        >
-          Each colour is a <span className="holo-text">project.</span>
+      <Frame a={0} b={0} className="container-page flex flex-col justify-center">
+        <div {...rise(0)}>
+          <ChapterMark n={3} label="Projects" />
+        </div>
+        <h2 id="projects-title" className="display mt-8">
+          <Line at={0}>Each colour</Line>
+          <Line at={0} delay={1}>
+            is a <span className="holo-text">project.</span>
+          </Line>
         </h2>
-        <p className="mt-6 max-w-[52ch] text-lg text-muted">
-          Keep scrolling: one project per screen. Each has a full case study.
+        <p {...rise(0, 3)} className={`${rise(0).className} mt-8 max-w-[44ch] text-lg text-muted`}>
+          One per screen. Each has a full case study: the problem, the architecture and what was
+          hard.
         </p>
       </Frame>
 
       {projects.map((project, i) => {
-        const a = INTRO + i * SLOT;
-        const b = a + SLOT + 0.02;
-        const ray = HOLO[i % HOLO.length];
+        const at = i + 1;
         return (
           <Frame
             key={project.slug}
-            a={a}
-            b={i === projects.length - 1 ? 1.05 : b}
-            className="container-page grid items-center gap-10 py-24 lg:grid-cols-12"
+            a={at}
+            b={at}
+            className="container-page grid content-center items-center gap-10 lg:grid-cols-12 lg:gap-14"
           >
-            <div className="relative lg:col-span-5">
-              <span
-                aria-hidden="true"
-                className="outline-index pointer-events-none absolute -top-[0.6em] -left-2 text-[clamp(7rem,14vw,14rem)] leading-none font-semibold tracking-[-0.06em]"
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <p
-                className="fx fx-rise relative flex items-center gap-2 text-sm text-muted"
-                style={win(a, a + 0.04)}
-              >
-                <span
-                  className="size-2.5 rounded-full"
-                  style={{ background: ray, boxShadow: `0 0 14px ${ray}` }}
-                  aria-hidden="true"
-                />
-                {project.context}
+            <div className="lg:col-span-5">
+              <p {...rise(at)} className={`${rise(at).className} eyebrow`}>
+                {String(at).padStart(2, "0")} / {total}
+                <span className="ml-4 text-subtle">{project.context}</span>
               </p>
-              <h3
-                className="fx fx-rise relative mt-4 text-[clamp(2.6rem,1.2rem+4.4vw,5.5rem)] leading-[0.92] font-semibold tracking-[-0.05em]"
-                style={win(a + 0.01, a + 0.05)}
-              >
-                {project.title}
+              <h3 className="title mt-6">
+                <Line at={at} delay={1}>
+                  {project.title}
+                </Line>
               </h3>
               <p
-                className="fx fx-rise relative mt-5 max-w-[46ch] text-base text-muted md:text-lg"
-                style={win(a + 0.02, a + 0.06)}
+                {...rise(at, 3)}
+                className={`${rise(at).className} mt-6 max-w-[42ch] text-lg text-muted`}
               >
                 {project.tagline}
               </p>
-              <div
-                className="fx fx-rise relative mt-8 flex flex-wrap gap-3"
-                style={win(a + 0.03, a + 0.07)}
-              >
+              <div {...rise(at, 5)} className={`${rise(at).className} mt-9 flex flex-wrap gap-3`}>
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-text px-5 text-sm font-medium text-bg transition-transform hover:scale-[1.03]"
+                  className="group inline-flex min-h-12 items-center gap-2 rounded-full bg-text px-6 text-sm font-medium text-bg"
                 >
                   Read the case study
-                  <ArrowUpRight size={15} aria-hidden />
+                  <ArrowUpRight
+                    size={15}
+                    aria-hidden
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
                 </Link>
                 {project.demo.url ? (
                   <a
                     href={project.demo.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line-strong px-5 text-sm text-text hover:border-text"
+                    className="inline-flex min-h-12 items-center rounded-full px-5 text-sm text-muted underline decoration-line-strong underline-offset-4 hover:text-text"
                   >
                     Live demo
                     <span className="sr-only">(opens in a new tab)</span>
@@ -123,8 +114,10 @@ export function ProjectsScene() {
                 ) : null}
               </div>
             </div>
-            <div className="fx fx-swing lg:col-span-7" style={win(a - 0.02, a + SLOT * 0.9)}>
-              <div className="holo-edge relative aspect-[16/10] overflow-hidden rounded-[var(--radius-panel)] bg-surface shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]">
+            <div
+              className={`wipe at-${at} relative aspect-[16/10] overflow-hidden rounded-[var(--radius-panel)] bg-surface lg:col-span-7`}
+            >
+              <div className="absolute inset-0">
                 <Still project={project} />
               </div>
             </div>
