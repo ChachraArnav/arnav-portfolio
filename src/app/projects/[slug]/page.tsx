@@ -1,13 +1,14 @@
 import { projectShape } from "@/components/effects/thread/shapes";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, ImageIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { InView } from "@/components/effects/in-view";
 import { Magnetic } from "@/components/effects/magnetic";
+import { Line, rise } from "@/components/effects/scene-fx";
 import { Morph, PageTransition, morphNames } from "@/components/effects/morph";
-import { ScrambleText } from "@/components/effects/scramble-text";
 import { GitHubIcon } from "@/components/icons/brand";
 import { ArchitectureExplorer } from "@/components/projects/architecture-explorer";
 import { CaseNav } from "@/components/projects/case-nav";
@@ -45,19 +46,23 @@ export async function generateMetadata({
 
 function ItemList({ items }: { items: ContentItem[] }) {
   return (
-    <ul className="space-y-3">
-      {items.map((item) =>
+    <ul>
+      {items.map((item, i) =>
         item.pending ? (
           <li
             key={item.text}
-            className="rounded-[var(--radius-control)] border border-dashed border-line-strong px-3 py-2 text-sm text-subtle"
+            {...rise(0, i)}
+            className={`${rise(0).className} my-2 rounded-[var(--radius-control)] border border-dashed border-line-strong px-3 py-2 text-sm text-subtle`}
           >
             <span className="font-medium text-muted">To be added: </span>
             {item.text}
           </li>
         ) : (
-          <li key={item.text} className="relative pl-5 text-base text-muted">
-            <span aria-hidden="true" className="absolute top-[0.8em] left-0 h-px w-2.5 bg-accent" />
+          <li
+            key={item.text}
+            {...rise(0, i)}
+            className={`${rise(0).className} border-b border-line py-4 text-base text-muted first:border-t md:text-lg`}
+          >
             {item.text}
           </li>
         ),
@@ -68,16 +73,20 @@ function ItemList({ items }: { items: ContentItem[] }) {
 
 function CaseSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section
+    <InView
+      as="section"
       id={`sec-${id}`}
       aria-labelledby={id}
-      className="reveal grid gap-4 border-t border-line py-12 md:grid-cols-12"
+      className="grid gap-6 py-16 md:grid-cols-12 md:py-24"
     >
-      <h2 id={id} className="text-base font-semibold text-text md:col-span-3">
-        <ScrambleText text={title} />
+      <h2
+        id={id}
+        className="text-[clamp(1.6rem,0.9rem+1.6vw,2.5rem)] leading-[1] font-medium tracking-[-0.045em] text-text md:col-span-4"
+      >
+        <Line at={0}>{title}</Line>
       </h2>
       <div className="max-w-[68ch] md:col-span-8 md:col-start-5">{children}</div>
-    </section>
+    </InView>
   );
 }
 
@@ -104,15 +113,15 @@ function Neighbours({ current }: { current: Project }) {
   const next = projects[(index + 1) % projects.length];
   if (!next || next.slug === current.slug) return null;
   return (
-    <nav aria-label="More projects" className="mt-12 border-t border-line">
+    <InView as="nav" aria-label="More projects" className="mt-12 border-t border-line">
       <Link
         href={`/projects/${next.slug}`}
         transitionTypes={["nav-forward"]}
         className="next-case group relative block overflow-hidden py-16 md:py-24"
       >
         <span className="container-page relative z-10 flex items-center justify-between gap-6 text-xs text-subtle">
-          <span className="font-mono tracking-[0.18em] uppercase">Next case study</span>
-          <span className="font-mono">
+          <span>Next case study</span>
+          <span>
             {String(((index + 1) % projects.length) + 1).padStart(2, "0")} /{" "}
             {String(projects.length).padStart(2, "0")}
           </span>
@@ -120,7 +129,7 @@ function Neighbours({ current }: { current: Project }) {
         <span className="container-page relative z-10 mt-6 flex items-end justify-between gap-6">
           <span className="next-case-title text-[clamp(2.75rem,1rem+7vw,8rem)] leading-[0.92] font-semibold tracking-[-0.05em]">
             <Morph name={morphNames.title(next.slug)}>
-              <span className="inline-block">{next.title}</span>
+              <Line at={0}>{next.title}</Line>
             </Morph>
           </span>
           <Magnetic strength={0.4}>
@@ -133,7 +142,7 @@ function Neighbours({ current }: { current: Project }) {
           <span className="block max-w-[60ch] text-sm text-muted">{next.tagline}</span>
         </span>
       </Link>
-    </nav>
+    </InView>
   );
 }
 
@@ -154,6 +163,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
   if (!project) notFound();
 
   const number = String(projects.findIndex((p) => p.slug === project.slug) + 1).padStart(2, "0");
+  const total = String(projects.length).padStart(2, "0");
 
   return (
     <PageTransition>
@@ -173,21 +183,24 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
             All projects
           </Link>
 
-          <header className="pt-8 pb-12">
-            <p className="fade-in mb-5 flex items-center gap-3 text-sm text-subtle">
-              <span className="font-mono text-accent">{number}</span>
-              <span className="h-px w-10 bg-line-strong" aria-hidden="true" />
-              {project.context}
-              {project.status ? `, ${statusLabels[project.status].toLowerCase()}` : ""}
+          <InView as="header" className="flex min-h-[62svh] flex-col justify-end pt-10 pb-14">
+            <p {...rise(0)} className={`${rise(0).className} mb-6 text-sm text-muted`}>
+              {number} / {total}
+              <span className="ml-4 text-subtle">
+                {project.context}
+                {project.status ? `, ${statusLabels[project.status].toLowerCase()}` : ""}
+              </span>
             </p>
-            <h1 className="text-[clamp(3rem,1.25rem+7vw,7.5rem)] leading-[0.92] font-semibold tracking-[-0.05em] text-text">
+            <h1 className="text-[clamp(3.25rem,1rem+8.5vw,10rem)] leading-[0.88] font-medium tracking-[-0.06em] text-text">
               <Morph name={morphNames.title(project.slug)}>
-                <span className="inline-block">{project.title}</span>
+                <Line at={0} delay={1}>
+                  {project.title}
+                </Line>
               </Morph>
             </h1>
             <div
-              className="fade-in mt-8 grid gap-8 md:grid-cols-12"
-              style={{ "--d": "200ms" } as CSSProperties}
+              {...rise(0, 4)}
+              className={`${rise(0).className} mt-10 grid gap-8 md:grid-cols-12`}
             >
               <p className="max-w-[56ch] text-lg text-muted md:col-span-7">{project.tagline}</p>
               <div className="flex flex-wrap content-start gap-3 md:col-span-5 md:justify-end">
@@ -203,14 +216,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 />
               </div>
             </div>
-          </header>
+          </InView>
 
-          <div className="case-visual relative overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface">
+          <InView className="case-visual relative overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface">
             <span className="case-visual-index" aria-hidden="true">
               {number}
             </span>
             <Morph name={morphNames.visual(project.slug)}>
-              <div className="relative aspect-[16/9] w-full p-6 sm:aspect-[2.2/1] md:p-12">
+              <div className="wipe at-0 relative aspect-[16/9] w-full p-6 sm:aspect-[2.2/1] md:p-12">
                 <ProjectVisual project={project} controls />
               </div>
             </Morph>
@@ -219,7 +232,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                 Schematic, screenshots and demo to be added
               </span>
             )}
-          </div>
+          </InView>
 
           <dl className="mt-px grid gap-px overflow-hidden rounded-[var(--radius-panel)] border border-line bg-line text-sm sm:grid-cols-3">
             <div className="bg-bg px-5 py-5">
@@ -297,9 +310,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
               <CaseSection id="screenshots" title="Screenshots">
                 <ul className="grid gap-4 sm:grid-cols-2">
-                  {project.screenshots.map((shot) => (
+                  {project.screenshots.map((shot, i) => (
                     <li key={shot.caption}>
-                      <figure>
+                      <figure {...rise(0, i)}>
                         {shot.src ? (
                           <Image
                             src={shot.src}

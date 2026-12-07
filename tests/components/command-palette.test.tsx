@@ -66,15 +66,15 @@ describe("Command palette", () => {
     await user.keyboard("{Control>}k{/Control}");
     const input = await screen.findByRole("combobox");
 
-    await user.type(input, "postgresql");
+    await user.type(input, "scikit");
     const options = screen.getAllByRole("option");
     expect(options).toHaveLength(1);
-    expect(options[0]).toHaveTextContent("EMAK Solutions");
+    expect(options[0]).toHaveTextContent("MarketLens");
     expect(options[0]).toHaveAttribute("aria-selected", "true");
     expect(input).toHaveAttribute("aria-activedescendant", options[0]?.id);
 
     await user.keyboard("{Enter}");
-    expect(routerMock.push).toHaveBeenCalledWith("/projects/emak-solutions");
+    expect(routerMock.push).toHaveBeenCalledWith("/projects/marketlens");
   });
 
   it("moves the active option with arrow keys and wraps around", async () => {

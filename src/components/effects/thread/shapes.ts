@@ -5,7 +5,6 @@ const BY_PROJECT: Record<string, ThreadShape> = {
   "interview-mirror": "mirror",
   marketlens: "terrain",
   "academic-decoder": "book",
-  "emak-solutions": "cubes",
   nutritrack: "donut",
 };
 

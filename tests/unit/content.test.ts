@@ -48,12 +48,6 @@ describe("project data integrity", () => {
     }
   });
 
-  it("separates team scope from personal contributions on the EMAK team project", () => {
-    const emak = projects.find((p) => p.slug === "emak-solutions");
-    expect(emak?.teamScope?.length).toBeGreaterThan(0);
-    expect(emak?.contributions.length).toBeGreaterThan(0);
-  });
-
   it("describes Academic Decoder as the NLP tool it is, with only checkable figures", () => {
     // Figures below come from TheAcademicDecoder repository (tests/test_decoder.py).
     const decoder = projects.find((p) => p.slug === "academic-decoder");

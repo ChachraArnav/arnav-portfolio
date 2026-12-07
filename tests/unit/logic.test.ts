@@ -16,8 +16,8 @@ describe("filterProjects", () => {
   });
 
   it("filters by category", () => {
-    const fullStack = filterProjects(projects, "full-stack");
-    expect(fullStack.map((p) => p.slug)).toEqual(["emak-solutions"]);
+    const data = filterProjects(projects, "data-analytics");
+    expect(data.map((p) => p.slug)).toEqual(["marketlens"]);
     const ai = filterProjects(projects, "artificial-intelligence").map((p) => p.slug);
     expect(ai).toContain("academic-decoder");
     expect(ai).toContain("marketlens");
@@ -33,7 +33,7 @@ describe("filterProjects", () => {
   it("counts projects per category", () => {
     const counts = countByCategory(projects);
     expect(counts.all).toBe(projects.length);
-    expect(counts["full-stack"]).toBe(1);
+    expect(counts["data-analytics"]).toBe(1);
     expect(counts["software-engineering"]).toBe(
       projects.filter((p) => p.categories.includes("software-engineering")).length,
     );
@@ -42,9 +42,9 @@ describe("filterProjects", () => {
 
 describe("connectedNodeIds", () => {
   it("finds neighbours in both directions", () => {
-    const emak = projects.find((p) => p.slug === "emak-solutions")!;
-    expect([...connectedNodeIds(emak, "api")].sort()).toEqual(["auth", "postgres", "react"]);
-    expect([...connectedNodeIds(emak, "postgres")]).toEqual(["api"]);
+    const lens = projects.find((p) => p.slug === "marketlens")!;
+    expect([...connectedNodeIds(lens, "models")].sort()).toEqual(["ci", "dashboard", "features"]);
+    expect([...connectedNodeIds(lens, "tmx")]).toEqual(["validate"]);
   });
 });
 
@@ -76,8 +76,8 @@ describe("command search", () => {
   });
 
   it("matches hidden keywords such as technologies", () => {
-    const ids = searchCommands(commands, "postgresql").map((c) => c.id);
-    expect(ids).toContain("project-emak-solutions");
+    const ids = searchCommands(commands, "scikit").map((c) => c.id);
+    expect(ids).toContain("project-marketlens");
     expect(searchCommands(commands, "animation").map((c) => c.id)).toContain("motion");
   });
 

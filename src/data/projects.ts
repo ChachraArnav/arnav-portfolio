@@ -17,7 +17,6 @@ export const categories: CategoryMeta[] = [
   { id: "software-engineering", label: "Software engineering" },
   { id: "data-analytics", label: "Data analytics" },
   { id: "artificial-intelligence", label: "AI" },
-  { id: "full-stack", label: "Full-stack" },
 ];
 
 export const projects: Project[] = [
@@ -409,124 +408,6 @@ export const projects: Project[] = [
     },
     repository: { url: "https://github.com/chachraarnav/MarketLens" },
     demo: { url: "https://marketlens-hyksezdyps2gug9taneqfk.streamlit.app" },
-  },
-  {
-    slug: "emak-solutions",
-    title: "EMAK Solutions",
-    tagline: "Client workflow and task management for an architectural firm.",
-    context: "University software engineering team project",
-    categories: ["full-stack", "software-engineering"],
-    domain: "Full-stack software engineering",
-    status: "academic",
-    featured: true,
-    preview: "workflow",
-    technologies: [
-      "React",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "PostgreSQL",
-      "REST APIs",
-      "JWT",
-      "Git",
-    ],
-    overview:
-      "A collaborative workflow and task management system built for an architectural firm as a university software engineering project. Managers and staff use it to run projects, assign work and track task status.",
-    problem:
-      "Coordinating client projects across a team needs one place to see who owns what, where each task stands and what has changed. Without it, status lives in conversations and inboxes, and managers have no reliable overview.",
-    approach: [
-      { text: "React and TypeScript single-page frontend talking to a REST API." },
-      { text: "Node.js and Express backend handling business logic and validation." },
-      { text: "JWT-based authentication with role-based access for managers and staff." },
-      { text: "PostgreSQL as the system of record for users, projects, tasks and activity." },
-      { text: "Task status workflows and an activity log, with dashboards for managers." },
-    ],
-    teamScope: [
-      { text: "Role-based access control" },
-      { text: "Project management and task assignment" },
-      { text: "Manager dashboards" },
-      { text: "Task status workflows" },
-      { text: "Activity logging" },
-    ],
-    contributions: [
-      { text: "Frontend functionality in React and TypeScript." },
-      { text: "Integrating the frontend with the team's REST API." },
-      { text: "Collaborative development through a shared Git workflow." },
-      { text: "Debugging and testing across the stack." },
-    ],
-    challenges: [
-      {
-        text: "The interface has to reflect the user's role: managers and staff see different actions, and the API must enforce the same rules rather than trusting the UI.",
-      },
-      {
-        text: "Several developers working in one codebase means agreeing on API contracts early so frontend and backend can progress in parallel.",
-      },
-      { text: "Add a specific bug or integration problem you worked through.", pending: true },
-    ],
-    evaluation: [
-      { text: "Features were tested and debugged across the frontend and API integration points." },
-      {
-        text: "Add the testing approach used (manual test plans, unit tests, tools).",
-        pending: true,
-      },
-    ],
-    architecture: {
-      summary:
-        "A conventional three-tier web application: a React client, an Express REST API with a JWT authentication layer, and PostgreSQL behind it.",
-      layers: ["Client", "API", "Security", "Data"],
-      nodes: [
-        {
-          id: "react",
-          label: "Web client",
-          tech: "React · TypeScript",
-          layer: 0,
-          role: "The interface managers and staff use day to day: project lists, task boards, assignment and status changes. It shows different actions depending on the signed-in user's role, and sends every change to the API.",
-        },
-        {
-          id: "api",
-          label: "REST API",
-          tech: "Node.js · Express",
-          layer: 1,
-          role: "Owns EMAK's business rules: who can create a project, assign a task or move it to a new status. Validates requests from the client and is the only component that talks to the database.",
-        },
-        {
-          id: "auth",
-          label: "Authentication",
-          tech: "JWT",
-          layer: 2,
-          role: "Issues a signed token at sign-in and verifies it on every API request. The token carries the user's role, which the API uses to enforce role-based access, so a staff account can't call manager-only endpoints even if the UI were bypassed.",
-        },
-        {
-          id: "rbac",
-          label: "Role-based access",
-          tech: "Express middleware",
-          layer: 2,
-          role: "Checks the role from the verified token against what each endpoint allows. This is where the manager/staff split is enforced server-side.",
-        },
-        {
-          id: "postgres",
-          label: "Database",
-          tech: "PostgreSQL",
-          layer: 3,
-          role: "Stores EMAK's users, roles, projects, tasks and the activity log. Relational constraints keep task assignments tied to real projects and users, and the activity table records who changed what, which feeds the manager dashboards.",
-        },
-      ],
-      edges: [
-        { from: "react", to: "api", label: "JSON over HTTPS with bearer token" },
-        { from: "api", to: "auth", label: "Verify token" },
-        { from: "auth", to: "rbac", label: "User role" },
-        { from: "api", to: "postgres", label: "SQL queries" },
-      ],
-    },
-    screenshots: [
-      {
-        src: null,
-        alt: "EMAK Solutions manager dashboard",
-        caption: "Manager dashboard (use anonymized data only)",
-      },
-    ],
-    repository: { url: null, unavailableReason: "Private repository (client project)" },
-    demo: { url: null, unavailableReason: "Not publicly hosted" },
   },
   {
     slug: "academic-decoder",

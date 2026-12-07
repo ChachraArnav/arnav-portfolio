@@ -90,13 +90,6 @@ const nodes: GraphNode[] = [
     caption: "Lecture notes and readings a student pastes or uploads to Academic Decoder.",
   },
   {
-    id: "users",
-    label: "Team members",
-    col: 0,
-    y: 480,
-    caption: "Managers and staff at an architectural firm, the users of EMAK Solutions.",
-  },
-  {
     id: "sql",
     label: "SQL extraction",
     col: 1,
@@ -120,14 +113,6 @@ const nodes: GraphNode[] = [
       "Sentence splitting, lemmas, part-of-speech tags, named entities and word vectors from one spaCy pass.",
   },
   {
-    id: "web",
-    label: "React client",
-    col: 1,
-    y: 480,
-    caption:
-      "The React and TypeScript interface for EMAK, where I worked on frontend functionality and API integration.",
-  },
-  {
     id: "ml",
     label: "Model comparison",
     col: 2,
@@ -142,14 +127,6 @@ const nodes: GraphNode[] = [
     y: 384,
     caption:
       "Word-frequency summary, and fill-in-the-blank questions with wrong answers drawn from the same notes.",
-  },
-  {
-    id: "api",
-    label: "Express API + JWT",
-    col: 2,
-    y: 480,
-    caption:
-      "EMAK's REST API, with JWT authentication and role-based access enforced on the server.",
   },
   {
     id: "bi",
@@ -172,13 +149,6 @@ const nodes: GraphNode[] = [
     y: 384,
     caption: "A summary, key terms and a practice quiz, all quoted from the student's own notes.",
   },
-  {
-    id: "pg",
-    label: "PostgreSQL",
-    col: 3,
-    y: 480,
-    caption: "EMAK's system of record: users, projects, tasks and the activity log.",
-  },
 ];
 
 const edges: Array<[string, string]> = [
@@ -197,9 +167,6 @@ const edges: Array<[string, string]> = [
   ["docs", "nlp"],
   ["nlp", "quiz"],
   ["quiz", "study"],
-  ["users", "web"],
-  ["web", "api"],
-  ["api", "pg"],
 ];
 
 const byId = new Map(nodes.map((n) => [n.id, n]));
@@ -239,7 +206,7 @@ export function traceGraph(id: string, edgeList: ReadonlyArray<readonly [string,
 }
 
 /** One node per lane: the idle tour highlights each system in turn. */
-export const TOUR = ["llm", "pandas", "nlp", "api", "sql"] as const;
+export const TOUR = ["llm", "pandas", "nlp", "sql"] as const;
 const TOUR_INTERVAL_MS = 3400;
 
 export function SystemGraph() {
@@ -298,7 +265,7 @@ export function SystemGraph() {
   return (
     <figure ref={figureRef} className="relative">
       <svg
-        viewBox="0 0 580 520"
+        viewBox="0 0 580 430"
         className="h-auto w-full overflow-visible"
         role="group"
         aria-label="Dataflow graph of systems I've built. Focus a node to read what it does."

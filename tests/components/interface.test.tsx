@@ -21,16 +21,16 @@ describe("Project gallery filters", () => {
   it("filters to one category and announces the result", async () => {
     const user = userEvent.setup();
     render(<ProjectGallery projects={projects} />);
-    const fullStack = screen.getByRole("button", { name: /^Full-stack/ });
-    await user.click(fullStack);
+    const data = screen.getByRole("button", { name: /^Data analytics/ });
+    await user.click(data);
 
-    expect(fullStack).toHaveAttribute("aria-pressed", "true");
+    expect(data).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: /^All/ })).toHaveAttribute("aria-pressed", "false");
     await waitFor(() => {
-      const links = screen.getAllByRole("link", { name: /EMAK|MarketLens|Academic|NutriTrack/ });
-      expect(links.map((l) => l.textContent)).toEqual(["EMAK Solutions"]);
+      const links = screen.getAllByRole("link", { name: /Interview|MarketLens|Academic|NutriTrack/ });
+      expect(links.map((l) => l.textContent)).toEqual(["MarketLens"]);
     });
-    expect(screen.getByRole("status")).toHaveTextContent("Showing 1 project in Full-stack");
+    expect(screen.getByRole("status")).toHaveTextContent("Showing 1 project in Data analytics");
   });
 
   it("links every card to its case study URL", () => {
@@ -113,42 +113,42 @@ describe("Site header", () => {
 });
 
 describe("Architecture explorer", () => {
-  const emak = projects.find((p) => p.slug === "emak-solutions")!;
+  const lens = projects.find((p) => p.slug === "marketlens")!;
 
   it("explains what a component does in this specific project", async () => {
     const user = userEvent.setup();
-    render(<ArchitectureExplorer projects={[emak]} hideCaseStudyLink />);
-    await user.click(screen.getByRole("button", { name: /Database, PostgreSQL/ }));
-    expect(screen.getByRole("button", { name: /Database, PostgreSQL/ })).toHaveAttribute(
+    render(<ArchitectureExplorer projects={[lens]} hideCaseStudyLink />);
+    await user.click(screen.getByRole("button", { name: /Model evaluation, Scikit-learn/ }));
+    expect(screen.getByRole("button", { name: /Model evaluation, Scikit-learn/ })).toHaveAttribute(
       "aria-pressed",
       "true",
     );
     expect(
-      await screen.findByText(/Stores EMAK's users, roles, projects, tasks/),
+      await screen.findByText(/Chronological split with a purge gap/),
     ).toBeInTheDocument();
   });
 
   it("moves between components with arrow keys using a roving tab index", async () => {
     const user = userEvent.setup();
-    render(<ArchitectureExplorer projects={[emak]} hideCaseStudyLink />);
-    const first = screen.getByRole("button", { name: /Web client/ });
+    render(<ArchitectureExplorer projects={[lens]} hideCaseStudyLink />);
+    const first = screen.getByRole("button", { name: /Market data/ });
     expect(first).toHaveAttribute("tabindex", "0");
 
     await user.tab();
     expect(first).toHaveFocus();
     await user.keyboard("{ArrowRight}");
-    const api = screen.getByRole("button", { name: /REST API/ });
-    expect(api).toHaveFocus();
-    expect(api).toHaveAttribute("aria-pressed", "true");
+    const next = screen.getByRole("button", { name: /Reference data/ });
+    expect(next).toHaveFocus();
+    expect(next).toHaveAttribute("aria-pressed", "true");
     expect(first).toHaveAttribute("tabindex", "-1");
     await user.keyboard("{End}");
-    expect(screen.getByRole("button", { name: /Database/ })).toHaveFocus();
+    expect(screen.getByRole("button", { name: /Dashboard/ })).toHaveFocus();
   });
 
   it("switches project with arrow keys on the tab list", async () => {
     const user = userEvent.setup();
-    render(<ArchitectureExplorer projects={projects} initialSlug="emak-solutions" />);
-    const tab = screen.getByRole("tab", { name: "EMAK Solutions" });
+    render(<ArchitectureExplorer projects={projects} initialSlug="marketlens" />);
+    const tab = screen.getByRole("tab", { name: "MarketLens" });
     expect(tab).toHaveAttribute("aria-selected", "true");
     tab.focus();
     await user.keyboard("{ArrowRight}");

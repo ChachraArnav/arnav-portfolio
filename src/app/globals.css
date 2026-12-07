@@ -1227,3 +1227,19 @@ html.lenis {
   color: transparent;
   -webkit-text-stroke: 1px rgb(241 241 242 / 0.18);
 }
+
+/* Reveals outside scenes share the scene curve. With effects off, everything
+   is simply there. */
+.inview {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+:root[data-motion="reduce"] .mask-in,
+:root[data-motion="reduce"] .rise,
+:root[data-motion="reduce"] .wipe,
+:root[data-motion="reduce"] .wipe > *,
+:root[data-motion="reduce"] .rule {
+  transform: none;
+  opacity: 1;
+  clip-path: none;
+  transition: none;
+}
