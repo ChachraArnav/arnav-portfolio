@@ -1,3 +1,4 @@
+import { ChapterMark } from "@/components/ui/chapter-mark";
 import { Magnetic } from "@/components/effects/magnetic";
 import { PointerField } from "@/components/effects/pointer-field";
 import { Mail } from "lucide-react";
@@ -12,23 +13,19 @@ export function Contact() {
     <section
       id="contact"
       aria-labelledby="contact-title"
-      className="section relative overflow-hidden border-t border-line"
+      data-thread="contact"
+      className="section relative overflow-hidden"
     >
       <PointerField />
       <div className="pointer-glow pointer-events-none absolute inset-0" aria-hidden="true" />
-      <div
-        className="container-page relative mb-12 flex items-center gap-4 font-mono text-2xs text-subtle md:mb-16"
-        aria-hidden="true"
-      >
-        <span className="text-accent">04</span>
-        <span className="section-rule h-px flex-1 bg-line-strong" />
-        <span className="tracking-[0.18em] uppercase">Contact</span>
+      <div className="container-page relative mb-10">
+        <ChapterMark n={4} label="Contact" />
       </div>
       <div className="reveal container-page relative grid gap-12 md:grid-cols-12">
         <div className="md:col-span-6">
           <h2
             id="contact-title"
-            className="text-2xl font-semibold tracking-[-0.03em] text-text md:text-[3.25rem] md:leading-[1.02]"
+            className="text-[clamp(2.6rem,1.4rem+5vw,5.75rem)] leading-[0.95] font-semibold tracking-[-0.045em] text-balance text-text"
           >
             Let&apos;s talk about 2027.
           </h2>

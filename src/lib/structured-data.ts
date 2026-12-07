@@ -21,7 +21,12 @@ export function personSchema() {
       addressCountry: "CA",
     },
     alumniOf: education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.institution })),
-    knowsAbout: ["Software engineering", "Data analytics", "Machine learning", "Natural language processing"],
+    knowsAbout: [
+      "Software engineering",
+      "Data analytics",
+      "Machine learning",
+      "Natural language processing",
+    ],
     sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
     ...(current
       ? {

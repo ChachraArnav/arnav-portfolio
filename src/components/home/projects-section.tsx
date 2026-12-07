@@ -13,10 +13,16 @@ export function ProjectsSection() {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="section border-t border-line"
+      data-thread="mirror"
+      className="section"
     >
       <div className="container-page">
-        <SectionHeading id="projects-title" title="Projects" index="03">
+        <SectionHeading
+          id="projects-title"
+          title="Projects"
+          headline="Each colour is a project."
+          index="03"
+        >
           <p>
             Each project has a case study covering the problem, the architecture, what I built and
             what was hard about it. Team projects separate my work from the team&apos;s.

@@ -50,19 +50,21 @@ function isRepoArray(value: unknown): value is GitHubRepoResponse[] {
 }
 
 export function toRepoSummaries(data: GitHubRepoResponse[], limit: number): RepoSummary[] {
-  return data
-    .filter((repo) => !repo.fork && !repo.archived && !repo.private)
-    // Repos without a description are usually course assignments or scratch work.
-    .filter((repo) => (repo.description ?? "").trim().length > 0)
-    .slice(0, limit)
-    .map((repo) => ({
-      name: repo.name,
-      description: repo.description,
-      url: repo.html_url,
-      language: repo.language,
-      stars: repo.stargazers_count,
-      pushedAt: repo.pushed_at,
-    }));
+  return (
+    data
+      .filter((repo) => !repo.fork && !repo.archived && !repo.private)
+      // Repos without a description are usually course assignments or scratch work.
+      .filter((repo) => (repo.description ?? "").trim().length > 0)
+      .slice(0, limit)
+      .map((repo) => ({
+        name: repo.name,
+        description: repo.description,
+        url: repo.html_url,
+        language: repo.language,
+        stars: repo.stargazers_count,
+        pushedAt: repo.pushed_at,
+      }))
+  );
 }
 
 export async function getRecentRepos(limit = 4): Promise<ReposResult> {

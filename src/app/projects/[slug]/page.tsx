@@ -1,3 +1,4 @@
+import { projectShape } from "@/components/effects/thread/shapes";
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowLeft, ArrowUpRight, ImageIcon } from "lucide-react";
 import type { Metadata } from "next";
@@ -156,7 +157,7 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
 
   return (
     <PageTransition>
-      <article className="pt-10 pb-0 md:pt-14">
+      <article data-thread={projectShape(project.slug)} className="pt-10 pb-0 md:pt-14">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd(projectSchema(project)) }}

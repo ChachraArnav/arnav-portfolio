@@ -5,7 +5,7 @@ import { externalRel } from "@/lib/utils";
 
 export function SiteFooter() {
   return (
-    <footer className="no-print border-t border-line">
+    <footer className="no-print relative z-10 border-t border-line">
       <div className="container-page flex flex-col gap-6 py-10 text-sm text-muted md:flex-row md:items-center md:justify-between">
         <p>
           {siteConfig.name}, {siteConfig.location.display}

@@ -1,4 +1,5 @@
 "use client";
+import { projectShape } from "@/components/effects/thread/shapes";
 
 import { ArrowUpRight } from "lucide-react";
 import { motion, useScroll, useSpring, useTransform } from "motion/react";
@@ -94,6 +95,7 @@ function Reel({ projects }: { projects: Project[] }) {
               tabIndex={-1}
               transitionTypes={["nav-forward"]}
               data-cursor="View"
+              data-thread-hover={projectShape(project.slug)}
               className="reel-panel group relative flex h-[64vh] w-[min(72vw,60rem)] shrink-0 overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface"
               style={{ "--i": i } as CSSProperties}
             >

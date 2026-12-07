@@ -12,10 +12,16 @@ export function Experience() {
     <section
       id="experience"
       aria-labelledby="experience-title"
-      className="section border-t border-line"
+      data-thread="experience"
+      className="section"
     >
       <div className="container-page">
-        <SectionHeading id="experience-title" title="Experience" index="02">
+        <SectionHeading
+          id="experience-title"
+          title="Experience"
+          headline="Where it started."
+          index="02"
+        >
           <p>
             Technical work first. Customer-facing roles below, where I learned to lead a shift and
             solve problems with people waiting.

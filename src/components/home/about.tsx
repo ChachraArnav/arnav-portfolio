@@ -7,7 +7,7 @@ import { skillGroups } from "@/data/skills";
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="section border-t border-line">
+    <section id="about" aria-labelledby="about-title" data-thread="about" className="section">
       <div className="container-page">
         <SectionHeading id="about-title" title="About" index="01">
           <p>
@@ -36,10 +36,10 @@ export function About() {
             </p>
             <p>
               Since then I&apos;ve been building in three directions: full-stack web applications,
-              data analysis and machine learning, and AI tools, most recently an interview coach that
-              runs speech, language and vision models entirely in the browser. I enjoy
-              picking up unfamiliar technology quickly, and I pay attention to the parts that make
-              software dependable: validation, testing and clear structure.
+              data analysis and machine learning, and AI tools, most recently an interview coach
+              that runs speech, language and vision models entirely in the browser. I enjoy picking
+              up unfamiliar technology quickly, and I pay attention to the parts that make software
+              dependable: validation, testing and clear structure.
             </p>
           </div>
 

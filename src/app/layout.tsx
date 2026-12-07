@@ -4,6 +4,7 @@ import { GeistSans } from "geist/font/sans";
 import { Providers } from "@/components/layout/providers";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
+import { Thread } from "@/components/effects/thread/thread";
 import { siteConfig } from "@/config/site";
 import { motionInitScript } from "@/lib/motion-script";
 import { themeInitScript } from "@/lib/theme";
@@ -71,8 +72,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-dvh flex-col">
         <Providers>
+          <Thread />
           <SiteHeader />
-          <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
+          <main id="main" tabIndex={-1} className="relative z-10 flex-1 focus:outline-none">
             {children}
           </main>
           <SiteFooter />

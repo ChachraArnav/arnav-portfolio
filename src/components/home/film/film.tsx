@@ -154,6 +154,7 @@ function FilmStage({ name, rays, onFail }: { name: string; rays: FilmRay[]; onFa
       id="top"
       ref={section}
       aria-labelledby="film-title"
+      data-thread="hidden"
       className="film relative"
       style={{ height: "900svh" }}
     >

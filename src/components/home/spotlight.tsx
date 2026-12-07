@@ -12,7 +12,7 @@ export function Spotlight() {
   const { video } = project;
 
   return (
-    <section aria-labelledby="spotlight-title" className="section border-t border-line">
+    <section aria-labelledby="spotlight-title" data-thread="mirror" className="section">
       <div className="container-page">
         <div className="grid gap-6 md:grid-cols-12 md:items-end">
           <div className="md:col-span-7">

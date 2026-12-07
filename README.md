@@ -35,6 +35,7 @@ _The effects switch._ The ⚡ button in the header (or "Toggle animated effects"
 With effects on:
 
 - **Opening film:** one scroll-driven three.js sequence where each piece turns into the next: particles spell the name and collapse into a spark, the spark becomes liquid chrome that splits and flattens, that becomes the Interview Mirror device coming apart into its layers, and a beam of light splits into one ray per project, ending on links to each case study. Ink, orange and blue throughout. With effects off, reduced motion, or no WebGL, the regular hero shows instead. Code: `src/components/home/film/`.
+- **The thread:** after the film, one particle cloud stays behind the whole site and reshapes for what is on screen: a sphere for About, ambulance-style routes for Experience, each project's object (mirror, price terrain, book, cubes, ring) in Projects, on hover and on its case-study page, and HELLO at Contact. Sections are numbered chapters, each lit in one of the film's ray colours, and cards are frosted glass so the thread shows through. Code: `src/components/effects/thread/`.
 - **Particle constellation:** a canvas field of drifting points behind the hero that links up and lights in orange around the cursor (pauses off screen and in background tabs).
 - **Cursor-lit grid and glow:** the hero and contact grids light up under the cursor, with two slow aurora orbs behind.
 - **Hero scroll-out:** the intro shrinks, blurs and drifts away as you scroll past it (CSS scroll timeline).

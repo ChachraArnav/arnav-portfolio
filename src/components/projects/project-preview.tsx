@@ -17,7 +17,15 @@ function MirrorPreview() {
   const rubric = ["S", "T", "A", "R"];
   return (
     <svg viewBox="0 0 300 130" className={common} aria-hidden="true">
-      <rect x="16" y="16" width="100" height="98" rx="10" className="fill-surface stroke-line-strong" strokeWidth="1" />
+      <rect
+        x="16"
+        y="16"
+        width="100"
+        height="98"
+        rx="10"
+        className="fill-surface stroke-line-strong"
+        strokeWidth="1"
+      />
       <circle cx="66" cy="54" r="15" className="fill-line-strong" />
       <path d="M38 112 C38 86 94 86 94 112 Z" className="fill-line-strong" />
       {bulbs.map(([x, y], i) => (
@@ -31,10 +39,28 @@ function MirrorPreview() {
         />
       ))}
       {[22, 38, 54].map((y, i) => (
-        <rect key={y} x="142" y={y} width={[138, 112, 126][i]} height="6" rx="3" className="fill-line-strong" />
+        <rect
+          key={y}
+          x="142"
+          y={y}
+          width={[138, 112, 126][i]}
+          height="6"
+          rx="3"
+          className="fill-line-strong"
+        />
       ))}
-      <rect x="196" y="35" width="26" height="12" rx="6" className="mirror-filler fill-signal-soft stroke-accent" strokeWidth="1" />
-      <text x="209" y="44" textAnchor="middle" className="fill-text text-[9px] font-mono">um</text>
+      <rect
+        x="196"
+        y="35"
+        width="26"
+        height="12"
+        rx="6"
+        className="mirror-filler fill-signal-soft stroke-accent"
+        strokeWidth="1"
+      />
+      <text x="209" y="44" textAnchor="middle" className="fill-text font-mono text-[9px]">
+        um
+      </text>
       {rubric.map((letter, i) => (
         <g key={letter} className="mirror-tick" style={{ animationDelay: `${i * 380}ms` }}>
           <rect

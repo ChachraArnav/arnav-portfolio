@@ -18,8 +18,8 @@
 [data-theme="dark"] {
   color-scheme: dark;
   --bg: #0b0d12;
-  --surface: #12151c;
-  --surface-raised: #191d26;
+  --surface: rgb(18 21 28 / 0.66);
+  --surface-raised: rgb(27 31 41 / 0.78);
   --line: #232836;
   --line-strong: #353c4e;
   --text: #f4f1ec;
@@ -1045,9 +1045,31 @@ html.lenis {
   transition: opacity 0.3s;
 }
 @keyframes film-caption-in {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .film-caption-in {
   animation: film-caption-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* ---------- The thread and chapters (whole-site film) ---------- */
+[data-theme="dark"] .bg-surface,
+[data-theme="dark"] .bg-surface-raised {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.chapter-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--ray);
+  box-shadow:
+    0 0 14px var(--ray),
+    0 0 2px var(--ray);
 }

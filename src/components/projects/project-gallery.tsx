@@ -1,4 +1,5 @@
 "use client";
+import { projectShape } from "@/components/effects/thread/shapes";
 
 import { ArrowUpRight } from "lucide-react";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
@@ -116,6 +117,7 @@ function ProjectCard({ project, wide, index }: { project: Project; wide: boolean
     <article
       onPointerMove={trackPointer}
       data-cursor="View"
+      data-thread-hover={projectShape(project.slug)}
       className={cn(
         "spotlight group relative flex h-full flex-col overflow-hidden rounded-[var(--radius-panel)] border border-line bg-surface transition-colors hover:border-line-strong",
         wide && "md:flex-row",
