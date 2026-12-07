@@ -1090,3 +1090,77 @@ html.lenis {
   background-clip: text;
   color: transparent;
 }
+
+/* ---------- Scenes: pinned, scroll-driven chapters (components/effects/scene) ---------- */
+/* Each .fx element reads the scene's --p and its own window --a..--b.
+   --t is 0 before the window and 1 after it; --live is 1 only inside it,
+   with a soft fade at both ends (for frames that come and go). */
+.fx {
+  --t: clamp(0, (var(--p) - var(--a)) / (var(--b) - var(--a)), 1);
+  --in: clamp(0, (var(--p) - var(--a)) / 0.05, 1);
+  --out: clamp(0, (var(--b) - var(--p)) / 0.05, 1);
+  --live: min(var(--in), var(--out));
+}
+.fx-frame {
+  position: absolute;
+  inset: 0;
+  opacity: var(--live);
+  transform: scale(calc(0.96 + var(--live) * 0.04));
+  filter: blur(calc((1 - var(--live)) * 10px));
+  visibility: visible;
+}
+.fx-rise {
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 48px));
+  filter: blur(calc((1 - var(--t)) * 8px));
+}
+.fx-word {
+  opacity: calc(0.12 + var(--t) * 0.88);
+  filter: blur(calc((1 - var(--t)) * 5px));
+}
+.fx-draw {
+  transform: scaleX(var(--t));
+  transform-origin: left;
+}
+.fx-tilt {
+  transform: perspective(1400px) rotateX(calc((1 - var(--t)) * 48deg))
+    translateY(calc((1 - var(--t)) * 120px)) scale(calc(0.86 + var(--t) * 0.14));
+  opacity: calc(0.2 + var(--t) * 0.8);
+  transform-origin: center bottom;
+}
+.fx-swing {
+  transform: perspective(1600px) rotateY(calc(28deg - var(--t) * 34deg))
+    translateX(calc((1 - var(--t)) * 80px));
+}
+.fx-zoom {
+  transform: scale(calc(1.45 - var(--t) * 0.45)) translateY(calc((1 - var(--t)) * 16vh));
+  transform-origin: left top;
+}
+.holo-text {
+  background: var(--holo);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.holo-edge {
+  position: relative;
+}
+.holo-edge::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--holo);
+  opacity: 0.55;
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.outline-index {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(241 241 242 / 0.18);
+}
