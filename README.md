@@ -9,13 +9,13 @@ Personal portfolio for Arnav Chachra, built with Next.js (App Router), React, st
 
 ## What's in the site
 
-| Route                                             | What it is                                                                                                                                               |
-| ------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`                                               | Hero with an interactive dataflow graph, About + toolkit, Experience, Projects (filterable gallery, architecture explorer, live GitHub list), Contact    |
-| `/projects/[slug]`                                | One shareable case study per project: overview, problem, approach, interactive architecture, team vs personal scope, challenges, evaluation, screenshots |
-| `/quick-view`                                     | Recruiter summary on one screen: education, experience, core skills, featured projects, contact. Prints cleanly.                                         |
-| `/sitemap.xml`, `/robots.txt`, `/opengraph-image` | SEO and social sharing, all generated from the same data                                                                                                 |
-| any unknown URL                                   | Custom 404                                                                                                                                               |
+| Route                                             | What it is                                                                                                                                                                                    |
+| ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/`                                               | Opening scroll film (falls back to the hero with an interactive dataflow graph), About + toolkit, Experience, Projects (filterable gallery, architecture explorer, live GitHub list), Contact |
+| `/projects/[slug]`                                | One shareable case study per project: overview, problem, approach, interactive architecture, team vs personal scope, challenges, evaluation, screenshots                                      |
+| `/quick-view`                                     | Recruiter summary on one screen: education, experience, core skills, featured projects, contact. Prints cleanly.                                                                              |
+| `/sitemap.xml`, `/robots.txt`, `/opengraph-image` | SEO and social sharing, all generated from the same data                                                                                                                                      |
+| any unknown URL                                   | Custom 404                                                                                                                                                                                    |
 
 **Interactive features**
 
@@ -34,7 +34,8 @@ _The effects switch._ The ⚡ button in the header (or "Toggle animated effects"
 
 With effects on:
 
-- **Particle constellation:** a canvas field of drifting points behind the hero that links up and lights in brass around the cursor (pauses off screen and in background tabs).
+- **Opening film:** one scroll-driven three.js sequence where each piece turns into the next: particles spell the name and collapse into a spark, the spark becomes liquid chrome that splits and flattens, that becomes the Interview Mirror device coming apart into its layers, and a beam of light splits into one ray per project, ending on links to each case study. Ink, orange and blue throughout. With effects off, reduced motion, or no WebGL, the regular hero shows instead. Code: `src/components/home/film/`.
+- **Particle constellation:** a canvas field of drifting points behind the hero that links up and lights in orange around the cursor (pauses off screen and in background tabs).
 - **Cursor-lit grid and glow:** the hero and contact grids light up under the cursor, with two slow aurora orbs behind.
 - **Hero scroll-out:** the intro shrinks, blurs and drifts away as you scroll past it (CSS scroll timeline).
 - **Velocity marquee:** a ribbon of the toolkit's skills that speeds up, reverses and skews with your scroll speed.

@@ -8,8 +8,8 @@
  * (bg-surface, text-muted, border-line...), never raw hex values.
  *
  * Contrast (WCAG 2.2, measured):
- *   dark:  text 15.0:1, muted 6.8:1, subtle 5.1:1, accent 7.7:1 on --bg
- *   light: text 15.4:1, muted 6.4:1, subtle 5.1:1, accent 5.3:1 on --bg
+ *   dark:  text 17.3:1, muted 8.7:1, subtle 6.0:1, accent 8.3:1 on --bg
+ *   light: text 16.6:1, muted 6.4:1, subtle 5.3:1, accent 5.0:1 on --bg
  */
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
@@ -17,42 +17,42 @@
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
-  --bg: #161513;
-  --surface: #1d1c19;
-  --surface-raised: #24221f;
-  --line: #2e2c28;
-  --line-strong: #423f39;
-  --text: #eee8df;
-  --muted: #a39d93;
-  --subtle: #8c867c;
-  --accent: #c8a26b;
-  --accent-strong: #ddbb86;
-  --accent-soft: rgb(200 162 107 / 0.12);
-  --signal: #8fa6bf;
-  --signal-soft: rgb(143 166 191 / 0.14);
+  --bg: #0b0d12;
+  --surface: #12151c;
+  --surface-raised: #191d26;
+  --line: #232836;
+  --line-strong: #353c4e;
+  --text: #f4f1ec;
+  --muted: #a9adb8;
+  --subtle: #8a8f9c;
+  --accent: #ff8a4c;
+  --accent-strong: #ffa877;
+  --accent-soft: rgb(255 138 76 / 0.12);
+  --signal: #8faeff;
+  --signal-soft: rgb(143 174 255 / 0.14);
   --positive: #94bf8f;
-  --overlay: rgb(10 10 9 / 0.72);
-  --grid: rgb(238 232 223 / 0.035);
+  --overlay: rgb(5 6 9 / 0.72);
+  --grid: rgb(244 241 236 / 0.035);
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --bg: #f3f2ef;
+  --bg: #f6f5f2;
   --surface: #ffffff;
-  --surface-raised: #ebe9e4;
-  --line: #dcd9d2;
-  --line-strong: #c4c0b7;
-  --text: #1c1b19;
-  --muted: #5c5750;
-  --subtle: #6b665e;
-  --accent: #7d5a1e;
-  --accent-strong: #5f4313;
-  --accent-soft: rgb(125 90 30 / 0.1);
-  --signal: #3f5b79;
-  --signal-soft: rgb(63 91 121 / 0.1);
+  --surface-raised: #eceae6;
+  --line: #dddbd5;
+  --line-strong: #c5c2ba;
+  --text: #14161c;
+  --muted: #555963;
+  --subtle: #62666f;
+  --accent: #b14a14;
+  --accent-strong: #8f3a0c;
+  --accent-soft: rgb(177 74 20 / 0.1);
+  --signal: #2f56c9;
+  --signal-soft: rgb(47 86 201 / 0.1);
   --positive: #3d6b39;
-  --overlay: rgb(28 27 25 / 0.4);
-  --grid: rgb(28 27 25 / 0.045);
+  --overlay: rgb(20 22 28 / 0.4);
+  --grid: rgb(20 22 28 / 0.045);
 }
 
 @theme inline {
@@ -633,7 +633,7 @@ html.lenis {
   animation: aurora-a 18s ease-in-out infinite alternate;
 }
 :root[data-motion="full"] .aurora::after {
-  background: radial-gradient(circle, rgb(143 166 191 / 0.1) 0%, transparent 65%);
+  background: radial-gradient(circle, rgb(143 174 255 / 0.1) 0%, transparent 65%);
   top: 20%;
   left: -5%;
   animation: aurora-b 22s ease-in-out infinite alternate;
@@ -1024,4 +1024,30 @@ html.lenis {
     transform: none;
     opacity: 1;
   }
+}
+
+/* ---------- Opening film (components/home/film) ---------- */
+.film-flash {
+  background: radial-gradient(circle at 50% 45%, #fff3ea, #ff8a4c 60%, #0b0d12);
+}
+.film-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #f4f1ec;
+  background: rgb(11 13 18 / 0.72);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  padding: 4px 10px;
+  border-radius: 8px;
+  transition: opacity 0.3s;
+}
+@keyframes film-caption-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.film-caption-in {
+  animation: film-caption-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
