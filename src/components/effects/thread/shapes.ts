@@ -4,6 +4,7 @@ import type { ThreadShape } from "./engine";
 const BY_PROJECT: Record<string, ThreadShape> = {
   "interview-mirror": "mirror",
   marketlens: "terrain",
+  "pocket-analyst": "cubes",
   "academic-decoder": "book",
   nutritrack: "donut",
 };

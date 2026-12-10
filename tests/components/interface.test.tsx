@@ -30,7 +30,7 @@ describe("Project gallery filters", () => {
       const links = screen.getAllByRole("link", { name: /Interview|MarketLens|Academic|NutriTrack/ });
       expect(links.map((l) => l.textContent)).toEqual(["MarketLens"]);
     });
-    expect(screen.getByRole("status")).toHaveTextContent("Showing 1 project in Data analytics");
+    expect(screen.getByRole("status")).toHaveTextContent("Showing 2 projects in Data analytics");
   });
 
   it("links every card to its case study URL", () => {
@@ -152,10 +152,10 @@ describe("Architecture explorer", () => {
     expect(tab).toHaveAttribute("aria-selected", "true");
     tab.focus();
     await user.keyboard("{ArrowRight}");
-    const next = screen.getByRole("tab", { name: "Academic Decoder" });
+    const next = screen.getByRole("tab", { name: "Pocket Analyst" });
     expect(next).toHaveFocus();
     expect(next).toHaveAttribute("aria-selected", "true");
-    expect(screen.getByRole("tabpanel")).toHaveTextContent("Language analysis");
+    expect(screen.getByRole("tabpanel")).toHaveTextContent("Change breakdown");
   });
 });
 

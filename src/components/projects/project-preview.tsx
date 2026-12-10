@@ -114,6 +114,33 @@ function MarketPreview() {
   );
 }
 
+/** Spreadsheet cells on the left rising into bars on the right, the way the app turns a file into findings. */
+function AnalystPreview() {
+  const bars = [38, 52, 64, 80, 96, 92, 74, 58, 44];
+  return (
+    <svg viewBox="0 0 300 130" className={common} aria-hidden="true" preserveAspectRatio="none">
+      {Array.from({ length: 6 }, (_, r) =>
+        Array.from({ length: 5 }, (_, c) => (
+          <rect
+            key={`${r}-${c}`}
+            x={10 + c * 19}
+            y={16 + r * 17}
+            width="15"
+            height="13"
+            rx="2"
+            className={(r * 3 + c * 2) % 7 === 0 ? "fill-accent" : "fill-line-strong"}
+          />
+        )),
+      )}
+      <path d="M112 66 L132 66" className="stroke-line-strong" strokeWidth="1.5" strokeDasharray="3 3" />
+      {bars.map((h, i) => (
+        <rect key={i} x={144 + i * 16} y={118 - h} width="11" height={h} rx="2" className={i === 4 ? "fill-accent" : "fill-signal-soft"} />
+      ))}
+      <line x1="140" x2="292" y1="118" y2="118" className="stroke-line" strokeWidth="1" />
+    </svg>
+  );
+}
+
 function WorkflowPreview() {
   const columns = [
     { x: 10, cards: 3 },
@@ -266,6 +293,8 @@ export function ProjectPreview({ kind }: { kind: PreviewKind }) {
       return <MirrorPreview />;
     case "market":
       return <MarketPreview />;
+    case "analyst":
+      return <AnalystPreview />;
     case "workflow":
       return <WorkflowPreview />;
     case "pipeline":

@@ -17,7 +17,7 @@ describe("filterProjects", () => {
 
   it("filters by category", () => {
     const data = filterProjects(projects, "data-analytics");
-    expect(data.map((p) => p.slug)).toEqual(["marketlens"]);
+    expect(data.map((p) => p.slug)).toEqual(["marketlens", "pocket-analyst"]);
     const ai = filterProjects(projects, "artificial-intelligence").map((p) => p.slug);
     expect(ai).toContain("academic-decoder");
     expect(ai).toContain("marketlens");
@@ -33,7 +33,7 @@ describe("filterProjects", () => {
   it("counts projects per category", () => {
     const counts = countByCategory(projects);
     expect(counts.all).toBe(projects.length);
-    expect(counts["data-analytics"]).toBe(1);
+    expect(counts["data-analytics"]).toBe(2);
     expect(counts["software-engineering"]).toBe(
       projects.filter((p) => p.categories.includes("software-engineering")).length,
     );

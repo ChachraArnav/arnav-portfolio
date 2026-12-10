@@ -55,7 +55,7 @@ export interface Screenshot {
 
 export type ProjectStatus = "complete" | "in-progress" | "academic" | null;
 
-export type PreviewKind = "mirror" | "market" | "workflow" | "pipeline" | "tracker";
+export type PreviewKind = "mirror" | "market" | "analyst" | "workflow" | "pipeline" | "tracker";
 
 export interface ProjectLink {
   /** Null means the link has not been provided yet. */

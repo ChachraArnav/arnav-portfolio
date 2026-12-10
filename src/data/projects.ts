@@ -170,16 +170,23 @@ export const projects: Project[] = [
     },
     screenshots: [
       {
-        src: "/projects/interview-mirror/setup.webp",
-        alt: "Interview Mirror setup screen: choosing a question set, the number of questions, and AI interviewer options",
-        caption: "Choosing a practice set and the AI interviewer",
+        src: "/projects/interview-mirror/opening.webp",
+        alt: "Interview Mirror front page: the headline Rehearse it before the real one, beside a dressing-room mirror in a dark room with a few bulbs lit",
+        caption: "The opening: a dressing-room mirror whose bulbs light up as you scroll",
         width: 1600,
         height: 1000,
       },
       {
-        src: "/projects/interview-mirror/question.webp",
-        alt: "Interview screen with a behavioural question beside the mirror, which is ringed with bulbs that follow the microphone level",
-        caption: "A question beside the mirror, with Space to start and stop",
+        src: "/projects/interview-mirror/listens.webp",
+        alt: "The opening's second stage: the mirror shows an example transcript with filler words highlighted",
+        caption: "The mirror shows each feature in turn, with labelled example content",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/projects/interview-mirror/setup.webp",
+        alt: "Interview Mirror setup screen: question sets, the number of questions, and AI interviewer options beside the bulb-lit mirror",
+        caption: "Choosing a practice set and the AI interviewer",
         width: 1600,
         height: 1000,
       },
@@ -191,12 +198,6 @@ export const projects: Project[] = [
         height: 1000,
       },
     ],
-    video: {
-      src: "/projects/interview-mirror/demo.mp4",
-      poster: "/projects/interview-mirror/demo-poster.webp",
-      label:
-        "Screen recording of Interview Mirror's interface: choosing a behavioural practice set, the first question, and recording an answer while the mirror's bulbs follow the microphone. Recorded with a test microphone, so the feedback report isn't shown.",
-    },
     repository: { url: "https://github.com/ChachraArnav/InterviewMirror" },
     demo: { url: "https://interview-mirror-six.vercel.app" },
   },
@@ -372,6 +373,13 @@ export const projects: Project[] = [
         height: 602,
       },
       {
+        src: "/projects/marketlens/market-map.webp",
+        alt: "3D market map: 13 ETFs as glowing points placed by trailing one-year volatility and return, joined by lines where their returns move together, with a replay slider",
+        caption: "The 3D market map on the Overview page, with a month-by-month replay",
+        width: 1326,
+        height: 725,
+      },
+      {
         src: "/projects/marketlens/data-quality.webp",
         alt: "Data quality page: 188 trading days compared with TMX Money, 0 date mismatches, largest closing-price gap 0.5 cents and 3 of 3 distributions matched",
         caption: "Yahoo cross-checked against the Toronto Stock Exchange's data",
@@ -408,6 +416,146 @@ export const projects: Project[] = [
     },
     repository: { url: "https://github.com/chachraarnav/MarketLens" },
     demo: { url: "https://marketlens-hyksezdyps2gug9taneqfk.streamlit.app" },
+  },
+  {
+    slug: "pocket-analyst",
+    title: "Pocket Analyst",
+    tagline:
+      "Drop a spreadsheet and get the story: it cleans the data, charts what stands out and explains why a number moved, all inside your browser.",
+    context: "Independent project",
+    categories: ["data-analytics", "artificial-intelligence", "software-engineering"],
+    domain: "In-browser analytics, SQL, on-device AI",
+    status: null,
+    featured: true,
+    preview: "analyst",
+    technologies: [
+      "TypeScript",
+      "React",
+      "Vite",
+      "DuckDB-WASM",
+      "SQL",
+      "ECharts",
+      "WebLLM",
+      "WebGPU",
+      "three.js",
+      "Vitest",
+    ],
+    overview:
+      "A data analysis app that runs entirely in the browser. You drop in a CSV, JSON or Parquet file and DuckDB, compiled to WebAssembly, loads it inside the tab. Pocket Analyst profiles every column, fixes common data problems in one click, builds trend, breakdown, distribution and correlation charts with the SQL behind each, and explains why any point on a trend moved. A small language model running on the device answers plain-English questions by writing SQL. The file never leaves the computer.",
+    problem:
+      "Most tools that turn a spreadsheet into charts and answers upload the file to a server, which rules them out for anyone whose data is private. And most stop at the chart: they show that a number dropped, not what caused it. I wanted something that does the first hour of an analyst's work, explains itself with SQL, and proves it isn't sending your data anywhere.",
+    approach: [
+      {
+        text: "DuckDB-WASM loads the file in the tab and profiles it with SUMMARIZE. Each column is classified as a number, date, category or text, and the native grain of the dates (day, month or year) decides how trends are drawn.",
+      },
+      {
+        text: "Findings are plain SQL: the smoothest measure over time, the top categories plus Other, the distribution with outliers marked, and the strongest correlation as a scatter. Every chart shows the query that made it.",
+      },
+      {
+        text: "Clicking a point on a trend splits the change from the period before by every category column. Totals split into each group's own change; averages use a shift-share split, so the parts always add up to the total change.",
+      },
+      {
+        text: "A data check finds duplicate rows, blank cells, values spelled more than one way and numbers or dates stored as text. Each fix runs as SQL against a saved copy of the table, so any step can be undone.",
+      },
+      {
+        text: "Plain-English questions go to Qwen2.5-Coder running on the GPU through WebLLM. It writes a query, a guard allows only a single read-only SELECT, and a failed query is retried once with the error.",
+      },
+    ],
+    contributions: [
+      { text: "Designed and built the whole app: the analysis engine, the interface and the scroll-driven 3D front page." },
+      { text: "Wrote the change breakdown, including the shift-share split for averages, with tests that check the parts add up." },
+      { text: "Added a second-file join that finds the shared column and reports how many rows match, and a one-file HTML report export with SVG charts." },
+      { text: "Added a live privacy meter that counts every byte the page sends; downloads such as the model add requests but no bytes." },
+    ],
+    challenges: [
+      {
+        text: "An average can change because each group's values moved or because the mix of rows shifted. Splitting it naively gave parts that didn't add up, so the breakdown uses a shift-share split and is tested to sum exactly to the total.",
+      },
+      {
+        text: "SQL written by a model can't be trusted to run as is. The guard allows one SELECT or WITH statement, blocks writes and file access, and wraps the result in a row limit.",
+      },
+      {
+        text: "The front page's sample data was loaded into the same table as the visitor's file, so a quick drop could be overwritten. The sample is now precomputed by the same pipeline at build time, and a test fails if it drifts.",
+      },
+    ],
+    evaluation: [
+      {
+        text: "29 Vitest tests run the real pipeline against DuckDB on public sample data: profiling, findings, the change breakdown, data fixes with undo, the join, the SQL guard and the report export.",
+      },
+      {
+        text: "The language model's answers aren't covered by tests, because it needs a WebGPU graphics card. The rest of the app works without it.",
+      },
+    ],
+    architecture: {
+      summary:
+        "Everything runs in the browser. The file goes into DuckDB-WASM; SQL builds the profile, findings, fixes and breakdowns; ECharts draws them; and the language model, in a Web Worker, turns questions into SQL that passes a read-only guard.",
+      layers: ["Input", "Engine", "Analysis", "Output"],
+      nodes: [
+        { id: "file", label: "Your file", tech: "CSV, JSON, Parquet", layer: 0, role: "Read from disk straight into the tab; nothing is uploaded." },
+        { id: "duckdb", label: "Database", tech: "DuckDB-WASM", layer: 1, role: "Loads the file and runs every query inside the browser." },
+        { id: "llm", label: "Question to SQL", tech: "WebLLM, Qwen2.5-Coder", layer: 1, role: "Writes SQL for plain-English questions on the GPU, in a Web Worker." },
+        { id: "findings", label: "Findings", tech: "SQL", layer: 2, role: "Profiles columns and builds trends, breakdowns, distributions and correlations." },
+        { id: "clean", label: "Data fixes", tech: "SQL", layer: 2, role: "Finds and fixes duplicates, spelling variants, blanks and numbers or dates stored as text, with undo." },
+        { id: "why", label: "Change breakdown", tech: "SQL, shift-share", layer: 2, role: "Splits a change between two periods into exact parts per group." },
+        { id: "report", label: "Report", tech: "React, ECharts", layer: 3, role: "Shows the charts with their SQL, and saves everything as one HTML file." },
+      ],
+      edges: [
+        { from: "file", to: "duckdb", label: "File bytes" },
+        { from: "duckdb", to: "findings", label: "Tables" },
+        { from: "duckdb", to: "clean", label: "Tables" },
+        { from: "duckdb", to: "why", label: "Tables" },
+        { from: "llm", to: "duckdb", label: "Guarded SQL" },
+        { from: "findings", to: "report", label: "Charts and SQL" },
+        { from: "clean", to: "report", label: "Issues and fixes" },
+        { from: "why", to: "report", label: "Parts of a change" },
+      ],
+    },
+    screenshots: [
+      {
+        src: "/projects/pocket-analyst/opening.webp",
+        alt: "Pocket Analyst front page: the headline Drop a spreadsheet, get the story, beside a 3D field of spreadsheet tiles",
+        caption: "The front page opens with a scroll-driven 3D scene",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/projects/pocket-analyst/report.webp",
+        alt: "Report for the Seattle weather sample: rows, columns and date range, a clean data check, a question box and the first trend chart",
+        caption: "The report for a public sample file",
+        width: 1600,
+        height: 1000,
+      },
+      {
+        src: "/projects/pocket-analyst/why.webp",
+        alt: "A monthly trend with one month selected and bars showing how much each kind of weather contributed to the change",
+        caption: "Why a number moved, split exactly by group",
+        width: 1600,
+        height: 1176,
+      },
+      {
+        src: "/projects/pocket-analyst/fix.webp",
+        alt: "Four problems found in a made-up orders file, each with a Fix it button and the SQL behind it",
+        caption: "Data problems found and fixed in one click (made-up sample file)",
+        width: 1600,
+        height: 993,
+      },
+      {
+        src: "/projects/pocket-analyst/join.webp",
+        alt: "A panel suggesting to join two files on their region column, with 100% of rows matching",
+        caption: "Joining a second file on a shared column (made-up sample files)",
+        width: 1600,
+        height: 325,
+      },
+      {
+        src: "/projects/pocket-analyst/meter.webp",
+        alt: "The privacy meter open, reading 0 bytes sent and explaining how it counts",
+        caption: "A live count of data sent from the tab",
+        width: 1080,
+        height: 510,
+      },
+    ],
+    repository: { url: "https://github.com/ChachraArnav/PocketAnalyst" },
+    demo: { url: "https://pocket-analyst-eight.vercel.app" },
   },
   {
     slug: "academic-decoder",
